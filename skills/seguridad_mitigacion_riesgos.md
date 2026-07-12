@@ -20,3 +20,19 @@ Al tratarse de una aplicación web pública que no requiere autenticación para 
 * **Aislamiento de Privacidad:** El libro de Google Sheets debe configurarse con permisos asimétricos estrictos:
   * **Pestaña "Productos":** Puede ser expuesta mediante el método `doGet(e)` en formato JSON para que el formulario la lee.
   * **Pestaña "Reservas":** Contiene Datos de Identificación Personal (PII) de alumnos y padres (nombres, cursos, correos). Esta pestaña **nunca** debe ser compartida públicamente. El acceso al Google Sheets de respaldo debe estar restringido exclusivamente a las cuentas de Google del personal administrativo autorizado del colegio.
+
+### D. Seguridad en Control de Versiones (Git)
+* **Archivos que NUNCA deben commitearse:**
+  * `.clasprc.json` — Contiene tokens OAuth con acceso completo a la cuenta de Google (Sheets, Drive, Gmail). Si se expone, cualquier persona puede acceder a todos los datos del colegio.
+  * `.clasp.json` — Expone el Script ID del proyecto, facilitando ataques dirigidos.
+  * `.env` / `.env.*` — Variables de entorno con credenciales sensibles.
+  * `*.key` / `*.pem` — Claves privadas y certificados SSL.
+* **Protocolo de emergencia si se commiteó un secreto:**
+  1. **Rotar credenciales inmediatamente** — Los bots escanean repositorios públicos en tiempo real.
+  2. Remover del tracking: `git rm --cached <archivo>`
+  3. Si el repo es público, limpiar historial con `git filter-repo` o BFG Repo-Cleaner.
+  4. Verificar: `git check-ignore -v <archivo>` para confirmar que la regla funciona.
+* **Gitignore global (recomendado):** Configurar `~/.gitignore_global` para archivos personales (IDE/OS) que aplica a todos los repositorios:
+  ```bash
+  git config --global core.excludesfile ~/.gitignore_global
+  ```

@@ -194,6 +194,7 @@ mindmap
 
 ```
 registro_biblioteca/
+├── .gitignore                   # Reglas de exclusión para control de versiones
 ├── appsscript/                  # Código fuente de la aplicación
 │   ├── Code.gs                  # Backend (lógica de negocio y datos)
 │   ├── index.html               # Plantilla SPA principal

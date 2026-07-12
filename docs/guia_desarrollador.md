@@ -53,7 +53,31 @@ Dado que la aplicación no utiliza autenticación para facilitar su acceso, se i
 - **Escape HTML:** El frontend (`script.js.html`) utiliza la función `escapeHTML()` y `textContent` de forma exhaustiva al renderizar contenido dinámico, evitando que código malicioso almacenado previamente pueda ejecutarse en el navegador.
 - **Validación Estricta:** El backend valida obligatoriedad de campos e intercepta cantidades negativas o inválidas (`validarCantidad`) para prevenir la corrupción del inventario.
 
-## 5. Convenciones CSS y Gestión de Activos (Assets)
+## 5. Control de Versiones y Seguridad
+
+### Archivos que NUNCA deben commitearse
+El archivo `.gitignore` del proyecto excluye automáticamente los siguientes archivos por razones de seguridad:
+
+| Archivo | Razón |
+|---------|-------|
+| `.clasprc.json` | Contiene tokens OAuth con acceso completo a la cuenta de Google |
+| `.clasp.json` | Expone el Script ID del proyecto de Apps Script |
+| `.env` / `.env.*` | Variables de entorno que pueden contener credenciales |
+| `*.key` / `*.pem` | Claves privadas y certificados |
+
+### Si se commiteó un secreto por accidente
+1. **Rotar credenciales inmediatamente** — No esperar. Los bots escanean repositorios públicos constantemente.
+2. **Remover del tracking**: `git rm --cached <archivo>`
+3. **Limpiar historial** (si el repo es público): Usar `git filter-repo` o BFG Repo-Cleaner
+4. **Verificar**: `git check-ignore -v <archivo>` para confirmar que la regla funciona
+
+### Gitignore global (recomendado)
+Configurar un gitignore global para archivos personales (IDE/OS) que aplica a TODOS los repositorios:
+```bash
+git config --global core.excludesfile ~/.gitignore_global
+```
+
+## 6. Convenciones CSS y Gestión de Activos (Assets)
 Se usó el estándar de BEM modificado con Variables Nativas CSS (`:root`) descritas en la paleta oficial (ver `style.css.html`). El diseño huye de frameworks como Bootstrap para reducir el peso y tener control milimétrico sobre los componentes.
 
 **Limitación de Google Apps Script con Recursos Estáticos:**

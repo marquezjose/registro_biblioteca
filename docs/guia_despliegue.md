@@ -60,3 +60,15 @@ Si cuentas con Node.js y la CLI oficial de Google (`@google/clasp`), el flujo de
    clasp deploy -V [VERSION_NUMBER] -i [DEPLOYMENT_ID]
    ```
 *(Nota: Para actualizar el `/exec` existente, debes proveer el Deployment ID actual).*
+
+> **⚠️ Seguridad**: Después de ejecutar `clasp login`, se genera el archivo `.clasprc.json` 
+> en la raíz del proyecto. Este archivo contiene tokens OAuth que otorgan acceso completo 
+> a tu cuenta de Google (Sheets, Drive, Gmail). **NUNCA debe commitearse al repositorio**.
+> 
+> Verificar que `.gitignore` excluye `.clasprc.json` antes de cualquier commit:
+> ```bash
+> git check-ignore -v .clasprc.json
+> ```
+> 
+> Si accidentalmente se commiteó, asumir que las credenciales están comprometidas y 
+> ejecutar `clasp logout` + `clasp login` para rotar los tokens.
