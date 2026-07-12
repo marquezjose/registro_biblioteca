@@ -1,0 +1,146 @@
+<!--
+  Copyright (c) 2025-2026 JM-Solutions
+  Todos los derechos reservados - Ver LICENSE para más detalles
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Biblioteca Escolar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <?!= include('style.css'); ?>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>Biblioteca Escolar</h1>
+    <p>Sistema ágil de registro, préstamos y devoluciones</p>
+  </div>
+
+  <div class="container">
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="showTab('tab-prestamos')">Préstamos</button>
+      <button class="tab-btn" onclick="showTab('tab-devoluciones')">Devoluciones</button>
+      <button class="tab-btn" onclick="showTab('tab-inventario')">Cargar Libro</button>
+    </div>
+
+    <!-- Feedback Global -->
+    <div id="global-feedback" class="feedback"></div>
+
+    <!-- Spinner Global -->
+    <div id="global-spinner" class="loading-spinner">
+      <svg width="40" height="40" viewBox="0 0 50 50" stroke="var(--primary)">
+        <circle cx="25" cy="25" r="20" fill="none" stroke-width="5" stroke-dasharray="31.4 31.4" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" from="0 25 25" to="360 25 25" dur="1s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+      <p style="margin-top: 10px; color: var(--primary);">Procesando...</p>
+    </div>
+
+    <!-- Pestaña: Préstamos -->
+    <div id="tab-prestamos" class="card active">
+      <img src="../assets/Logo-LL.jpeg" class="form-logo" alt="Logo Colegio">
+      <img src="../assets/prestar_libro.png" class="form-header-img" alt="Prestar Libro">
+      <h2>Registrar Préstamo</h2>
+      <p style="margin-bottom: 1.5rem; color: #555;">Seleccione el libro e ingrese los datos del prestatario.</p>
+      
+      <form id="form-prestamo" onsubmit="handlePrestamoSubmit(event)">
+        <div class="form-group">
+          <label for="p-libro">Libro a Prestar</label>
+          <select id="p-libro" required disabled>
+            <option value="">Cargando libros disponibles...</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="p-prestamo-a">Prestar a (Nombre del Alumno/Docente)</label>
+          <input type="text" id="p-prestamo-a" required placeholder="Ej. Juan Pérez">
+        </div>
+
+        <div class="form-group">
+          <label for="p-grado">Grado / Curso</label>
+          <input type="text" id="p-grado" required placeholder="Ej. 4to A">
+        </div>
+        
+        <div class="form-group">
+          <label for="p-cantidad">Cantidad de Ejemplares</label>
+          <input type="number" id="p-cantidad" required min="1" value="1">
+        </div>
+
+        <div class="form-group">
+          <label for="p-fecha-dev">Fecha de Devolución Esperada</label>
+          <input type="date" id="p-fecha-dev" required>
+        </div>
+
+        <button type="submit" id="btn-prestamo" class="btn">Registrar Préstamo</button>
+      </form>
+    </div>
+
+    <!-- Pestaña: Devoluciones -->
+    <div id="tab-devoluciones" class="card">
+      <img src="../assets/Logo-LL.jpeg" class="form-logo" alt="Logo Colegio">
+      <img src="../assets/devolver_libro.png" class="form-header-img" alt="Devolver Libro">
+      <h2>Préstamos Activos / Devoluciones</h2>
+      <p style="margin-bottom: 1.5rem; color: #555;">Marque como devueltos los libros entregados.</p>
+      
+      <div id="lista-prestamos">
+        <p style="text-align: center;">Cargando préstamos activos...</p>
+      </div>
+    </div>
+
+    <!-- Pestaña: Inventario (Carga) -->
+    <div id="tab-inventario" class="card">
+      <img src="../assets/Logo-LL.jpeg" class="form-logo" alt="Logo Colegio">
+      <img src="../assets/agregar_libro.png" class="form-header-img" alt="Agregar Libro">
+      <h2>Registrar Nuevo Libro</h2>
+      <p style="margin-bottom: 1.5rem; color: #555;">Ingrese los datos para añadir un libro al inventario.</p>
+      
+      <form id="form-libro" onsubmit="handleLibroSubmit(event)">
+        
+        <div class="form-group">
+          <label for="l-categoria">Categoría (Pestaña destino)</label>
+          <select id="l-categoria" required>
+            <option value="">Seleccione una categoría...</option>
+            <option value="MANUALES">Manuales</option>
+            <option value="TECNOLOGICOS">Tecnológicos</option>
+            <option value="MATEMATICA">Matemática</option>
+            <option value="HISTORIA">Historia</option>
+            <option value="GEOGRAFIA">Geografía</option>
+            <option value="CIENTIFICOS">Científicos</option>
+            <option value="DICCIONARIOS Y ENCICLOPEDIAS">Diccionarios y Enciclopedias</option>
+            <option value="FABULAS Y LEYENDAS">Fábulas y Leyendas</option>
+            <option value="CUENTOS INFANTILES TRADICIONALES">Cuentos Infantiles Tradicionales</option>
+            <option value="LIBROS ALBUM">Libros Álbum</option>
+            <option value="SEÑOS">Seños</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="l-nombre">Título del Libro</label>
+          <input type="text" id="l-nombre" required placeholder="Ej. El Principito">
+        </div>
+        
+        <div class="form-group">
+          <label for="l-editorial">Editorial / Autor</label>
+          <input type="text" id="l-editorial" required placeholder="Ej. Antoine de Saint-Exupéry">
+        </div>
+        
+        <div class="form-group">
+          <label for="l-cantidad">Cantidad Total (Stock Físico)</label>
+          <input type="number" id="l-cantidad" required min="1" value="1">
+        </div>
+
+        <button type="submit" id="btn-libro" class="btn">Guardar Libro</button>
+      </form>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Biblioteca Institucional &copy; 2026</p>
+  </footer>
+
+  <?!= include('script.js'); ?>
+</body>
+</html>
